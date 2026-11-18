@@ -29,8 +29,19 @@ A scalable test automation framework built with Playwright and TypeScript using 
 # Install dependencies
 npm install
 
-# Run test 
-npm run test:headed
+# Download the Chromium browser used by the tests
+npx playwright install chromium
+
+# Run the tests
+npm run test:chromium
+```
+
+If a download fails with `self-signed certificate in certificate chain`
+(common behind a corporate proxy), set `NODE_OPTIONS=--use-system-ca` and retry:
+
+```powershell
+$env:NODE_OPTIONS="--use-system-ca"
+npx playwright install chromium
 
 ```
 
@@ -40,10 +51,8 @@ npm run test:headed
 # Run all tests
 npm test
 
-# Run in a specific browser
+# Run in Chromium
 npm run test:chromium
-npm run test:firefox
-npm run test:webkit
 
 # Run in headed mode (see the browser)
 npm run test:headed

@@ -6,12 +6,8 @@ test.describe('Login Page', () => {
     await loginPage.goto();
   });
 
-  test('should login with valid credentials', async ({ loginPage , page }) => {
+  test('should login with valid credentials', async ({ loginPage, page }) => {
     await loginPage.login(testData.validUser.username, testData.validUser.password);
-    await expect(page).toHaveURL(/inventories.html/);
+    await expect(page).toHaveURL(/inventory.html/);
   });
-
-
-
-
 });
