@@ -16,7 +16,7 @@ export class LoginPage extends BasePage {
     this.usernameInput = page.locator('[data-test="username"]');
     this.passwordInput = page.locator('[data-test="password"]');
     this.loginButton = page.locator('[data-test="login-button"]');
-    this.errorMessage = page.locator('[data-test="errors"]');
+    this.errorMessage = page.locator('[data-test="error"]');
   }
 
   async goto(): Promise<void> {
